@@ -108,6 +108,7 @@ aldau/
   (plain `pip install torch` on Windows gives a CPU-only build).
 - EDA report: `python -m aldau.eda` -> `reports/eda.md` (aggregates only, no ad texts; committed).
 - Daily teacher + synthetic run (owner starts it by hand): `python -m aldau.daily` (`--status` sends nothing)
+- Benchmark on gold (no API requests): `python -m aldau.benchmark` -> `reports/benchmark.md`
 - Tests: `pytest -q`
 - Lint: `ruff check src tests`
 - On the owner's Windows laptop, Application Control blocks the `pytest.exe` launcher in `.venv`;
@@ -286,6 +287,10 @@ scam 🟡/🔴 0.92 -> 0.97 (34 -> 36 of 37; real 8 of 9 both ways), legit false
 | 2026-11-29 | Teacher wait in the bot 20 -> 30 s (owner). Demo ads offline unchanged. Plan approved: 0 timeout -> 1 `daily` (teacher 8 ads/day batch 1, gold first; synth 4 requests/day) -> 2 benchmark -> 3 README/Docker. Note: one import that day failed with «An Application Control policy has blocked this file» on `sklearn/svm/_liblinear` (the model cannot load without it); a retry seconds later worked — an intermittent block is a risk for the EXPO demo | done |
 
 | 2026-11-29 | Phase 4 tools + daily run: `synth.py` (16 tasks in a circle, scam/legit 50/50 incl. hard negatives, 40 % kk, 10 ads per request, PII masked, near-copies (Jaccard ≥ 0.8) of raw/gold/synthetic dropped, `data/synthetic/synth.jsonl` + `requests.jsonl`), `daily.py` (`python -m aldau.daily`: teacher 8 requests × 1 ad, gold first, + synth 4 requests; y/n cost guard, 1 retry per request, stops everything on the first 429/503 and refuses a second run that day, `data/cache/daily_state.json`; `--status`). `teacher.label_ads(max_overloaded=)`. Synthetic ads are NOT used in training before the EXPO. No real request made yet; gold without teacher label: 112 of 120. 333 tests pass | done |
+
+| 2026-11-29 | Phase 6 free part — `benchmark.py` -> `reports/benchmark.md` + `benchmark_pr.png` + `benchmark_confusion.png` (no API requests: teacher from the cache only). Rows: student text / features / text+features (saved demo model, read only) / + rules (🔴, 🟡-or-🔴) / teacher gemini-3.5-flash v2 on its gold ads + student on the same ads; Fable, Haiku, rubert, student-on-teacher-labels, full cascade = not run. Slices all/real/case_based, recall real and without t, latency, cost; style-leak check; 10 worst misses (ids only). 338 tests pass | done |
+
+Benchmark 2026-11-29 (preliminary: gold not frozen, demo variant chosen after gold): text P 0.97 R 0.81 (real scam 2/9); features P 0.67 R 0.95 (8/9); text+features P 0.79 R 0.84 (7/9); + rules 🟡-or-🔴 P 0.73 R 0.97 (8/9). Teacher: 8 of 120 gold ads labelled, all legit, 8/8 agree — no precision/recall yet. Style leak (origin from text, 5-fold ROC-AUC): all human ads 1.00, scam only (9 real vs 45 case_based) 0.89, gold only 0.99 — the text gives the origin away; only the `real` slice says anything about real ads.
 
 Gold is NOT frozen yet (owner, 2026-11-23): 15–20 real scam texts from victims' screenshots will be
 added via a new inbox and labelled with `--only-inbox`; then the owner rereads and freezes.
