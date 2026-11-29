@@ -30,6 +30,50 @@ cd F:\projects\aldau; .venv\Scripts\python.exe -m aldau.bot --no-teacher
 Бот должен быть запущен **только в одном месте**: если запустить второй экземпляр с тем же
 токеном, Telegram ответит `Conflict: terminated by other getUpdates request`. Закройте лишний.
 
+## Запасной запуск через Docker (если Windows заблокирует библиотеку)
+
+29.11 один раз импорт scikit-learn упал с ошибкой «An Application Control policy has blocked
+this file» (`sklearn/svm/_liblinear`). Без него модель не загружается, и ни бот, ни офлайн-демо
+на Windows не запустятся. В Docker код работает в Linux-контейнере, а Smart App Control
+проверяет только Windows-файлы, поэтому там этой блокировки нет (проверено 2026-11-29: в
+контейнере загружается scikit-learn 1.9.1 и модель, ответы на 10 демо-объявлений совпадают с
+Windows, бот стартует в обоих режимах).
+
+Заранее (с интернетом): включить Docker Desktop и собрать образ — потом он уже лежит на ноутбуке.
+
+```powershell
+cd F:\projects\aldau; docker build -t aldau-bot .
+```
+
+На выставке, если обычный запуск упал: дождаться, пока Docker Desktop запустится (значок «Engine
+running»), и одной командой:
+
+```powershell
+cd F:\projects\aldau; docker run --rm --name aldau --env-file .env -v "${PWD}/models:/app/models:ro" -v "${PWD}/data:/app/data" aldau-bot
+```
+
+Без учителя — то же, с `python -m aldau.bot --no-teacher` в конце:
+
+```powershell
+cd F:\projects\aldau; docker run --rm --name aldau --env-file .env -v "${PWD}/models:/app/models:ro" -v "${PWD}/data:/app/data" aldau-bot python -m aldau.bot --no-teacher
+```
+
+Офлайн-проверка заготовленных объявлений в контейнере (интернет не нужен):
+
+```powershell
+cd F:\projects\aldau; docker run --rm -v "${PWD}/models:/app/models:ro" -v "${PWD}/docs:/app/docs:ro" aldau-bot python -m aldau.check --file docs/demo_ads.txt
+```
+
+- Остановить бота — Ctrl+C или `docker stop aldau`.
+- Не запускать Docker-бота одновременно с обычным: тот же токен → ошибка `Conflict`.
+- `data/` подключена к контейнеру: логи идут в тот же `data/bot.db`, кеш учителя общий.
+- Модель должна быть обучена той же версией scikit-learn, что в образе (1.9.1,
+  `docker/requirements-bot.txt`). После переобучения с другой версией — обновить файл и пересобрать.
+- В контейнере время UTC: дневной лимит учителя (10 запросов) начинается с 05:00 по Алматы,
+  а не с полуночи.
+- Страница `aldau.web` из контейнера не открывается (она слушает только 127.0.0.1 внутри
+  контейнера); для офлайн-демо в Docker — команда `aldau.check` выше.
+
 ## Если нет интернета — запасное демо
 
 Всё работает на ноутбуке без сети (локальная модель + регулярки):

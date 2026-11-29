@@ -1,0 +1,12 @@
+# Never send secrets, data or local environments into the image build.
+.env
+data/
+models/
+.venv/
+venv/
+.git/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+notebooks/
+reports/

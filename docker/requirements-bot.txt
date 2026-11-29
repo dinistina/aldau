@@ -1,0 +1,11 @@
+# Only what the Telegram bot needs. Versions are pinned: the student model is a pickle and
+# must be loaded with the same scikit-learn it was saved with (checked on the MSI, 2026-11-29).
+scikit-learn==1.9.1
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+aiogram==3.34.0
+google-genai==3.6.1
