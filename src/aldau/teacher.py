@@ -266,12 +266,15 @@ def label_ads(
     ask: Callable[[str, type[BaseModel]], dict] = llm.complete_json,
     sleep: Callable[[float], None] = time.sleep,
     log: Callable[[str], None] = print,
+    max_overloaded: int = MAX_OVERLOADED_IN_A_ROW,
 ) -> RunReport:
     """Label the ads that are not cached yet, batch by batch.
 
     A permanent API error (bad key, daily limit, retries exhausted) stops the run:
     everything labelled so far is already in the cache.
     `ask` is llm.complete_json in real use; tests pass a fake.
+    `max_overloaded=1` (used by `aldau.daily`) stops at the first busy-server error: the
+    owner's rule is not to retry the same day after a 503.
     """
     report = RunReport()
     cache = read_cache(cache_path)
@@ -290,7 +293,7 @@ def label_ads(
             # asked again next run) and go on — unless it keeps happening.
             report.problems.append(f"запрос {number}: пропущен — {error}")
             overloaded_in_a_row += 1
-            if overloaded_in_a_row >= MAX_OVERLOADED_IN_A_ROW:
+            if overloaded_in_a_row >= max_overloaded:
                 report.stopped_early = True
                 log(f"  Остановка: {overloaded_in_a_row} перегрузки подряд. Размеченное — в кеше.")
                 break
