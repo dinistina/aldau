@@ -282,6 +282,8 @@ scam 🟡/🔴 0.92 -> 0.97 (34 -> 36 of 37; real 8 of 9 both ways), legit false
 
 | 2026-11-27 | Demo ad №10 (Samsung, seller «в командировке», courier with payment on receipt) — chosen to land in 🟡 (owner's request, labelled in DEMO.md as «показ каскада»; no live non-gold grey ad existed: 22 of 25 unlabelled live ads are in gold, the other 3 are 🟢). First real live-teacher request (owner allowed 1–2; 1 used) through the bot handler: 🟡 + «⏳» shown, after 20 s the message was edited to the timeout note (teacher slower than 20 s); the request finished in the background and was cached; rerun from cache: teacher legit 0.20 -> 🟢 with its explanation. The 20 s timeout is tight for live 🟡 ads | done |
 
+| 2026-11-29 | Teacher wait in the bot 20 -> 30 s (owner). Demo ads offline unchanged. Plan approved: 0 timeout -> 1 `daily` (teacher 8 ads/day batch 1, gold first; synth 4 requests/day) -> 2 benchmark -> 3 README/Docker. Note: one import that day failed with «An Application Control policy has blocked this file» on `sklearn/svm/_liblinear` (the model cannot load without it); a retry seconds later worked — an intermittent block is a risk for the EXPO demo | done |
+
 Gold is NOT frozen yet (owner, 2026-11-23): 15–20 real scam texts from victims' screenshots will be
 added via a new inbox and labelled with `--only-inbox`; then the owner rereads and freezes.
 

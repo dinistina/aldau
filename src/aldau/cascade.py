@@ -55,7 +55,7 @@ LEVEL_ORDER = ["green", "yellow", "red"]
 GREEN_BELOW = 0.35  # student risk below this is "low risk"
 TEACHER_GREEN_BELOW = 0.4  # the teacher's own scale (prompt v2): 0.15–0.4 = "one weak sign"
 TEACHER_RED_FROM = 0.7  # prompt v2: 0.7–1.0 = "a recognisable scam scheme"
-TEACHER_TIMEOUT_SECONDS = 20.0
+TEACHER_TIMEOUT_SECONDS = 30.0  # was 20 s; the first live request took longer (owner, 2026-11-29)
 TEACHER_DAILY_LIMIT = 10
 # Teacher answers from the bot / demo go to their own cache file, so they never mix with
 # the labelling run's cache (data/cache/teacher.jsonl).

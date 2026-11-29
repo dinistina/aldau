@@ -10,7 +10,7 @@ open port is needed — good for a demo stand. The token is read from .env
 Flow for one message:
 1. the student answers at once (~1 ms) and the answer is sent;
 2. if the ad is in the grey zone 🟡, the message says "⏳ углублённая проверка…", the
-   teacher is asked in a background thread (max 20 s, max 10 requests a day), and the
+   teacher is asked in a background thread (max 30 s, max 10 requests a day), and the
    same message is edited with the final answer.
 """
 
@@ -49,7 +49,7 @@ HELP_TEXT = (
     "1. Локальная модель (TF-IDF + логистическая регрессия) и правила ищут признаки схем "
     "обмана: предоплата до осмотра, «хозяин в другом городе», оплата по ссылке и т. п.\n"
     "2. Если модель не уверена (🟡), объявление дополнительно проверяет большая языковая "
-    "модель — если она доступна. Это не больше 20 секунд.\n"
+    "модель — если она доступна. Это не больше 30 секунд.\n"
     "3. Кнопки «Верно / Неверно» помогают улучшить модель.\n\n"
     "Ограничения: модель — учебный прототип на нескольких сотнях объявлений; фото пока не "
     "проверяю; личные данные (телефоны, ссылки, имена) убираются из текста до проверки, "
